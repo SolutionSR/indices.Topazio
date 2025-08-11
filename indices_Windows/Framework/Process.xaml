@@ -1,0 +1,1044 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:b="clr-namespace:Bovespa;assembly=DataService.Bovespa" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="dataExtracaoRel" Type="InArgument(s:DateTime)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1302,13133</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ProcessTransaction_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="112">
+      <x:String>Bovespa</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Windows.Forms</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Core.Activities.Orchestrator</x:String>
+      <x:String>UiPath.Core.Activities.Storage</x:String>
+      <x:String>UiPath.CSV</x:String>
+      <x:String>UiPath.CSV.Activities</x:String>
+      <x:String>UiPath.DataService.Activities</x:String>
+      <x:String>UiPath.DataService.Definition</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.Business</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="88">
+      <AssemblyReference>DataService.Bovespa</AssemblyReference>
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Activities.Core</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Definition</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>netstandard</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="1282,9240" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="si:FileInfo" Name="arquivoBaixado" />
+      <Variable x:TypeArguments="sd:DataTable" Name="tabela_Extracao" />
+      <Variable x:TypeArguments="x:Double" Name="valor" />
+      <Variable x:TypeArguments="x:String" Name="texto" />
+      <Variable x:TypeArguments="x:Int32" Name="mes" />
+      <Variable x:TypeArguments="x:String" Default="F:\Topazio\cotacao\" Name="rootpath" />
+      <Variable x:TypeArguments="b:FilaPai" sap2010:Annotation.AnnotationText="Type 'b:TesteTopazio' ('clr-namespace:Bovespa;assembly=DataService.Bovespa') could not be resolved and was automatically replaced with 'UnknownType'" Name="itemPai" />
+      <Variable x:TypeArguments="x:String" Name="dataExtracao" />
+      <Variable x:TypeArguments="s:DateTime" Name="dataFormatada" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DT_JSON" />
+      <Variable x:TypeArguments="x:Int32" Name="dia" />
+      <Variable x:TypeArguments="x:String" Name="caminhoExtracao" />
+      <Variable x:TypeArguments="x:String" Name="dataExecucao" />
+      <Variable x:TypeArguments="x:Boolean" Name="pastaMesExiste" />
+      <Variable x:TypeArguments="x:Boolean" Name="pastaDiaExiste" />
+      <Variable x:TypeArguments="x:Int32" Name="mesNum" />
+      <Variable x:TypeArguments="x:Int32" Name="ano" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="StatusFormPend" />
+      <Variable x:TypeArguments="x:Boolean" Name="StatusFormConc" />
+      <Variable x:TypeArguments="s:String[]" Name="arrayItens" />
+      <Variable x:TypeArguments="x:String" Name="mesStr" />
+      <Variable x:TypeArguments="x:String" Name="dataPosterior" />
+      <Variable x:TypeArguments="x:String" Name="codigo" />
+      <Variable x:TypeArguments="x:String" Name="dataStrFormatada" />
+      <Variable x:TypeArguments="s:String[]" Default="[New String(){&quot;jan&quot;,&quot;fev&quot;,&quot;mar&quot;,&quot;abr&quot;,&quot;mai&quot;,&quot;jun&quot;,&quot;jul&quot;,&quot;ago&quot;,&quot;set&quot;,&quot;out&quot;,&quot;nov&quot;,&quot;dez&quot;}]" Name="meses" />
+      <Variable x:TypeArguments="x:String" Name="valorStr" />
+      <Variable x:TypeArguments="x:String" Name="downloadBrowser" />
+      <Variable x:TypeArguments="x:String" Name="idioma" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="800,57" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <ui:GetEnvironmentFolder DisplayName="Get Environment Folder" FolderPath="[downloadBrowser]" sap:VirtualizedContainerService.HintSize="800,117" sap2010:WorkflowViewState.IdRef="GetEnvironmentFolder_1" SpecialFolder="Desktop" />
+    <Assign sap:VirtualizedContainerService.HintSize="800,114" sap2010:WorkflowViewState.IdRef="Assign_46">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[downloadBrowser]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[downloadBrowser.Replace("Desktop","Downloads\")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:Comment DisplayName="Comment (placeholder)" sap:VirtualizedContainerService.HintSize="800,88" sap2010:WorkflowViewState.IdRef="Comment_1" Text="//  Invoke steps of the process" />
+    <ui:BuildDataTable sap2010:Annotation.AnnotationText="" DataTable="[DT_JSON]" DisplayName="Data Table Inicial para jSON" sap:VirtualizedContainerService.HintSize="800,123" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;NOME_ATIVO&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;DATA&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;VALOR&quot; msdata:Caption=&quot;&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;  &lt;TableName&gt;&#xA;    &lt;NOME_ATIVO /&gt;&#xA;    &lt;DATA /&gt;&#xA;  &lt;/TableName&gt;&#xA;&lt;/NewDataSet&gt;">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:BuildDataTable>
+    <Sequence DisplayName="Extraindo item Pai" sap:VirtualizedContainerService.HintSize="800,352" sap2010:WorkflowViewState.IdRef="Sequence_7">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Sequence DisplayName="DataService" sap:VirtualizedContainerService.HintSize="479,121" sap2010:WorkflowViewState.IdRef="Sequence_4">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </Sequence>
+      <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="479,139" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+        <ui:MultipleAssign.AssignOperations>
+          <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[dataExtracao]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">[In_TransactionItem.SpecificContent("dataExtracao").ToString]</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+          </scg:List>
+        </ui:MultipleAssign.AssignOperations>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:MultipleAssign>
+    </Sequence>
+    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="800,365" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="16">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="s:DateTime">[dataFormatada]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="s:DateTime">[DateTime.ParseExact(dataExtracao,"dd/MM/yyyy",System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="s:DateTime">[dataFormatada]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="s:DateTime">[dataFormatada]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Int32">[mes]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Int32">[dataFormatada.Month]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_7">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Int32">[dia]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Int32">[dataFormatada.Day]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_8">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Int32">[ano]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Int32">[dataFormatada.year]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_9">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[mesStr]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[dataFormatada.ToString("MM/yyyy")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_10">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[dataStrFormatada]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[dataFormatada.ToString("yyyy-MM-dd")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_11">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[dataPosterior]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[dataFormatada.AddDays(-31).ToString("dd/MM/yyyy")]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MultipleAssign>
+    <If Condition="[in_TransactionItem.Progress=&quot;extração pendente&quot; or in_TransactionItem.RetryNo=0]" DisplayName="Extracao pendente" sap:VirtualizedContainerService.HintSize="800,6687" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="766,6428" sap2010:WorkflowViewState.IdRef="Sequence_9">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="caminhoSQL" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:SetTransactionProgress FolderPath="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Set Transaction Progress" sap:VirtualizedContainerService.HintSize="732,173" sap2010:WorkflowViewState.IdRef="SetTransactionProgress_1" Progress="extração pendente" TransactionItem="[in_TransactionItem]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:SetTransactionProgress>
+          <Sequence DisplayName="Extracao" sap:VirtualizedContainerService.HintSize="732,5211" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NApplicationCard AttachMode="SingleWindow" CloseMode="Always" DisplayName="SGS - primeira pagina" sap:VirtualizedContainerService.HintSize="698,5119" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="d15123d1-ccd0-4196-a9d0-4d6b6e926fc9" Timeout="60" Version="V1" WindowResize="Maximize">
+              <uix:NApplicationCard.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                  </ActivityAction.Argument>
+                  <Sequence sap:VirtualizedContainerService.HintSize="664,4879" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Sequence sap:VirtualizedContainerService.HintSize="630,4817" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="596,4730" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="x:String" Default="[&quot;Fundos de Investimento - Informes Diários (&quot;+mesStr+&quot;/&quot;+ano.ToString+&quot;)&quot;]" Name="innertext" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Chrome: https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepara" sap:VirtualizedContainerService.HintSize="562,57" sap2010:WorkflowViewState.IdRef="NApplicationCard_5" InteractionMode="Simulate" ScopeGuid="962e8db6-b199-4801-995b-cfbb3603d133" Version="V1">
+                          <uix:NApplicationCard.Body>
+                            <ActivityAction x:TypeArguments="x:Object">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="617,112" sap2010:WorkflowViewState.IdRef="Sequence_42">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NCheckState DisplayName="Checando status de ok no começo do site" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="416,50" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="962e8db6-b199-4801-995b-cfbb3603d133" Version="V1">
+                                  <uix:NCheckState.IfExists>
+                                    <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,244" sap2010:WorkflowViewState.IdRef="Sequence_40">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Clicando ok no começo do site" sap:VirtualizedContainerService.HintSize="416,182" sap2010:WorkflowViewState.IdRef="NClick_11" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="962e8db6-b199-4801-995b-cfbb3603d133" Version="V1">
+                                        <uix:NClick.Target>
+                                          <uix:TargetAnchorable DesignTimeRectangle="835, 218, 64, 31" ElementType="Button" FullSelectorArgument="&lt;ctrl name='www3.bcb.gov.br diz' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" FuzzySelectorArgument="&lt;ctrl name='www3.bcb.gov.br diz' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' automationid='' check:fulltext='OK' /&gt;" Guid="4c7296bf-960b-4c38-a596-69bf8b801e85" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAEQAAAAjCAYAAAAt4qxQAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGHSURBVGhD7Zm9TcRAEEapgwagAyqgASiFkJgMQqgBKsANkEAIIQWA+BES0nEkDPcWzeqzZS6yfdbuPGkk7669q++dz8lsWdCiJeTm8dsOL95t9/jZto+eii4ykpXMShZy2nz2PlhDkd1JQrDEws7K2uXtwj4WP2mxdMhKZrL7m5KEHJy/pcnr+6U1D0vbP3vN9kqtvZOXlBUpjHGQhfg3A7hRHyy5+OH5N3CNA0hC/Aa9rqU0M4QQyQwhRDJDCJHMEEIkM4QQyQwbEaL0rXXHoHNDlu4NkwvpnrFu7Oj60KX7w6RC/ttf5/3a8fmxSs+AWQvxuTFLz4FZCnH0nrFKz4F4Q+QciG+InAGTCqG6Z6wbO7o+dOn+MLkQSulb645B54Ys3Rs2ImROpZkhhEhmCCGSGUKIZIYQIpkhhEhmCCGSGUKIZIYkxLtXUGtfBgeQhGjnjqqlc0fW3s6d93bpXjWrm2rp7V7dfeWuZau3C9H9/yMLASzx6vg3peQiI1n9zXBaQgKzXzvReJZM+AdFAAAAAElFTkSuQmCC" InformativeScreenshot="818af8e2b4686cc309bdd1881c488723.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.d*' /&gt;" SearchSteps="Selector, FuzzySelector, Image" />
+                                        </uix:NClick.Target>
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                      </uix:NClick>
+                                    </Sequence>
+                                  </uix:NCheckState.IfExists>
+                                  <uix:NCheckState.IfNotExists>
+                                    <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Sequence_41">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </Sequence>
+                                  </uix:NCheckState.IfNotExists>
+                                  <uix:NCheckState.Target>
+                                    <uix:TargetAnchorable DesignTimeRectangle="835, 218, 64, 31" ElementType="Button" FullSelectorArgument="&lt;ctrl name='www3.bcb.gov.br diz' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" FuzzySelectorArgument="&lt;ctrl name='www3.bcb.gov.br diz' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' automationid='' check:fulltext='OK' /&gt;" Guid="2948318a-cdd4-492d-992a-8d7982f32f4c" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAEQAAAAjCAYAAAAt4qxQAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGHSURBVGhD7Zm9TcRAEEapgwagAyqgASiFkJgMQqgBKsANkEAIIQWA+BES0nEkDPcWzeqzZS6yfdbuPGkk7669q++dz8lsWdCiJeTm8dsOL95t9/jZto+eii4ykpXMShZy2nz2PlhDkd1JQrDEws7K2uXtwj4WP2mxdMhKZrL7m5KEHJy/pcnr+6U1D0vbP3vN9kqtvZOXlBUpjHGQhfg3A7hRHyy5+OH5N3CNA0hC/Aa9rqU0M4QQyQwhRDJDCJHMEEIkM4QQyQwbEaL0rXXHoHNDlu4NkwvpnrFu7Oj60KX7w6RC/ttf5/3a8fmxSs+AWQvxuTFLz4FZCnH0nrFKz4F4Q+QciG+InAGTCqG6Z6wbO7o+dOn+MLkQSulb645B54Ys3Rs2ImROpZkhhEhmCCGSGUKIZIYQIpkhhEhmCCGSGUKIZIYkxLtXUGtfBgeQhGjnjqqlc0fW3s6d93bpXjWrm2rp7V7dfeWuZau3C9H9/yMLASzx6vg3peQiI1n9zXBaQgKzXzvReJZM+AdFAAAAAElFTkSuQmCC" InformativeScreenshot="5ef5682e1508c91963ed99c92bc49ac2.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.d*' /&gt;" SearchSteps="Selector, FuzzySelector" Visibility="Interactive" />
+                                  </uix:NCheckState.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </uix:NCheckState>
+                              </Sequence>
+                            </ActivityAction>
+                          </uix:NApplicationCard.Body>
+                          <uix:NApplicationCard.TargetApp>
+                            <uix:TargetApp Area="-8, -8, 1382, 744" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="4800f54bdfff780a397474b8d67a43c1.png" Selector="&lt;html app='chrome.exe' title='https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries'/&gt;" Title="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries" Url="https://www3.bcb.gov.br/sgspub/" />
+                          </uix:NApplicationCard.TargetApp>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NApplicationCard>
+                        <uix:NGetText DisplayName="Get Text 'English'" sap:VirtualizedContainerService.HintSize="562,57" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="d15123d1-ccd0-4196-a9d0-4d6b6e926fc9" Version="V1">
+                          <uix:NGetText.Target>
+                            <uix:TargetAnchorable BrowserURL="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries" ContentHash="iXh34Zy800WqAD_FnCkieQ" DesignTimeRectangle="1300, 114, 39, 12" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tableRow='1' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' tag='SPAN' class='textoPequeno' aaname=' &amp;#x9;&amp;#x9;English &amp;#x9;&amp;#x9;' check:innerText='English' /&gt;" Guid="fd364e88-931e-4c79-8aad-073b30172451" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAACsAAAAQCAYAAACP4IauAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACkSURBVEhL7ZZRCoAgEES9U3fy/kT0axkYu+OsWRkk+PHAmZ1dl+oj5yYfuoGaf2Ve1tALY9lEfHXMt7jKq2XV93HzIoacUTPvKpMtK/Vb7s5rsmz0JbV165w0yzP/rCthhLHxSa3UY/mZVuLBkNoay5V6qVYCipYvdW0Nc8wvzTq0EntRIn3MoZawHJ4xixmqpWgBXtCSJsump/TlopHx1/UNPmzTjBfGIu2VrgAAAABJRU5ErkJggg==" InformativeScreenshot="52d6cb2bf8d98eb2e24ccec581d9bf93.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/iVtHnrIBE06u5MDVB2mYEA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" SearchSteps="Selector" />
+                          </uix:NGetText.Target>
+                          <uix:NGetText.Text>
+                            <OutArgument x:TypeArguments="x:String">[idioma]</OutArgument>
+                          </uix:NGetText.Text>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NGetText>
+                        <If Condition="[idioma=&quot;Português&quot;]" sap:VirtualizedContainerService.HintSize="562,499" sap2010:WorkflowViewState.IdRef="If_4">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,240" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'English'" sap:VirtualizedContainerService.HintSize="382,180" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="d15123d1-ccd0-4196-a9d0-4d6b6e926fc9" Version="V1">
+                                <uix:NClick.Target>
+                                  <uix:TargetAnchorable BrowserURL="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries" ContentHash="iXh34Zy800WqAD_FnCkieQ" DesignTimeRectangle="1300, 114, 39, 12" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tableRow='1' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' tag='SPAN' class='textoPequeno' aaname=' &amp;#x9;&amp;#x9;English &amp;#x9;&amp;#x9;' check:innerText='English' /&gt;" Guid="fd364e88-931e-4c79-8aad-073b30172451" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAACsAAAAQCAYAAACP4IauAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACkSURBVEhL7ZZRCoAgEES9U3fy/kT0axkYu+OsWRkk+PHAmZ1dl+oj5yYfuoGaf2Ve1tALY9lEfHXMt7jKq2XV93HzIoacUTPvKpMtK/Vb7s5rsmz0JbV165w0yzP/rCthhLHxSa3UY/mZVuLBkNoay5V6qVYCipYvdW0Nc8wvzTq0EntRIn3MoZawHJ4xixmqpWgBXtCSJsump/TlopHx1/UNPmzTjBfGIu2VrgAAAABJRU5ErkJggg==" InformativeScreenshot="52d6cb2bf8d98eb2e24ccec581d9bf93.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/iVtHnrIBE06u5MDVB2mYEA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" SearchSteps="Selector" />
+                                </uix:NClick.Target>
+                              </uix:NClick>
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        <uix:NTypeInto ActivateBefore="True" AlterIfDisabled="True" ClickBeforeMode="Single" DelayBetweenKeys="1" DisplayName="Type Into 'Pesquisa textual (nome')" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="562,250" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="HardwareEvents" ScopeIdentifier="d15123d1-ccd0-4196-a9d0-4d6b6e926fc9" Text="[in_TransactionItem.SpecificContent(&quot;Nome_do_Ativo&quot;).ToString + &quot;[k(Enter)]&quot;]" Version="V1">
+                          <uix:NTypeInto.Target>
+                            <uix:TargetAnchorable BrowserURL="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries" ContentHash="L4qx21TY6kucM7Q4yBs2Xg" DesignTimeRectangle="17, 464, 138, 16" ElementType="InputBox" FullSelectorArgument="&lt;webctrl tableRow='1' tag='TABLE' /&gt;&lt;webctrl tableRow='11' tag='INPUT' /&gt;" FuzzyAccuracy="0.63" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='text' tag='INPUT' class='' aaname='' /&gt;" Guid="849f93a6-5d67-42fb-ba3f-ce03eda15fef" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAI4AAAAUCAYAAABbAAUtAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABxSURBVGhD7dIxDoAgFERB7n9cY2gxNjYixNVGM5NsQ8fPK8ta22illO67PdvX7zoNZ5943t0f7nmEs3/GbLZuODAiHCLCISIcIsIhIhwiwiEiHCLCISIcIsIhIhwiwiEiHCKX4ZjNdgrH7M6EY8Fq2wBYu0yhMPm5rgAAAABJRU5ErkJggg==" InformativeScreenshot="b33a2fa14860ffb392db6a8af5065e95.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/t8uhe4w9oE-k2hhyT1SDtQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" SearchSteps="FuzzySelector">
+                              <uix:TargetAnchorable.Anchors>
+                                <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                  <uix:Target DesignTimeRectangle="12, 435, 180, 50" FullSelectorArgument="&lt;webctrl tableRow='1' tag='TABLE' /&gt;&lt;webctrl tableRow='11' tag='TD' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' tag='TD' class='fundoPadraoAClaro3' aaname=' &amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9; &amp;#x9;' check:innerText='Pesquisa textual&amp;#xD;&amp;#xA; (nome da série)' /&gt;" Guid="3f31c603-9b8d-44aa-b915-dd29598928d0" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAALgAAAA2CAYAAAB0iVNvAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKqSURBVHhe7ZTRjdtADERdWCpIIykg3fgzBaQ0fwRBfh0Qh0UmBJdayWudl34EHk7kjNYKNdHler3ev37/cb9cLvdfv/8ALI9l2TJ9u93u/wUcoAoEHEoTBjz63AOsBgGH0hBwKA0Bh9IQcCgNAYfSEPAF4f188OXbz3CuTA243adEnjOY/duzznu1cyqwFXLb1dSAZ/2qzPp3vNo5VchCbrs6LeDWN3SeaTpXLfJlWmNkrqhHfdGszaNe/TqLvNqrX+favwstyP6vv1ZsV6cEfI/Wmx85z/t6ZL7st7L+6H0RqmW+d+TUL7iSaT3dz3r9Xs3PdN7TG17z93m9ebZmI73S870zWbgN29XTvuDK6Jnq8/cc1aJ5dr9nj9do+tZ9Wb9He1e2wm3Yrk4JuGG6Es3V7zWv9zR/7fVIi3TFe/Q+P2/Xvd77lcjrNe+DPraraQF/NrxY2AsBh9IsFXCAvRBwKM2UgK/0H+KZzzrr7JX2+erYLh8K+Gov41nPO3Ju5b2+KrbHwwFf8SWs9MyE/HGmB9xmSqb35k3zfc/vNY96vb83j+h5s3n0V/WGzlWP5jCO7XB6wHv9Uc33W17lEa/S07Lz7dr30XXU92awD9vhkgH3qFfxWtQrqnkij97rdb32vfob6m0eP4N92A6X/4Jn7Dln9NzsDCU7f+S3RjyQYzs8LeCtb/j53l5RzZN5M03JPKqp7r1Rr6jWdD+DfdgODwfc4CU8B/Y6h4cDbvAy5sI+5zEccJsBbOFz89nYMw0HnKKyIuBU6SLgVOki4FTpIuBU6SLgVOki4FTpIuBU6SLgVOki4FTpIuBU6SLgVOki4FTpIuBU6Vo+4ABb+Nx8NvZMQwEHWBECDqUh4FAaAg6l6QYcoAoEHEoTBjz63AOsxr+A3+5/ATP8UY5aGvODAAAAAElFTkSuQmCC" SearchSteps="FuzzySelector, Image" />
+                                </scg:List>
+                              </uix:TargetAnchorable.Anchors>
+                            </uix:TargetAnchorable>
+                          </uix:NTypeInto.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NTypeInto>
+                        <uix:NApplicationCard AttachMode="SingleWindow" DisplayName="SGS - segunda pagina" sap:VirtualizedContainerService.HintSize="562,1268" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="7f4c1e90-d3b6-4d51-92cd-87c960b6f240" Version="V1" WindowResize="Maximize">
+                          <uix:NApplicationCard.Body>
+                            <ActivityAction x:TypeArguments="x:Object">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="468,1019" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                                <Sequence.Variables>
+                                  <Variable x:TypeArguments="x:String" Name="teste" />
+                                </Sequence.Variables>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_30">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[codigo]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("valorCodigo").ToString]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="Delay_1" />
+                                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,175" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;clicar codigo&quot;]" />
+                                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Codigo'" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="NClick_8" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="7f4c1e90-d3b6-4d51-92cd-87c960b6f240" Version="V1">
+                                  <uix:NClick.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=localizarSeriesPorTexto" ContentHash="BG1Qa2iYT0-zgDwT44xAlw" DesignTimeRectangle="230, 313, 13, 13" ElementType="CheckBox" FullSelectorArgument="&lt;webctrl id='tabCorpo' tableRow='1' tag='TABLE' /&gt;&lt;webctrl tableRow='2' tag='IFRAME' /&gt;&lt;webctrl tableRow='1' tag='TABLE' /&gt;&lt;webctrl tableRow='2' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='tabCorpo' tag='TABLE' /&gt;&lt;webctrl tag='IFRAME' /&gt;&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='checkbox' tag='INPUT' class='' aaname='' /&gt;" Guid="ced47e6c-9923-4b25-b684-9550fe665cce" ImageBase64="" InformativeScreenshot="d23ea9d04b996119e419387e2ced8fc2.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/-0XTijJG5E2aLze5h-nxMg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" SearchSteps="Selector" />
+                                  </uix:NClick.Target>
+                                </uix:NClick>
+                                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,175" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;clicar codigo&quot;]" />
+                                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Clicando em selecionar pelo codigo" sap:VirtualizedContainerService.HintSize="434,182" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="7f4c1e90-d3b6-4d51-92cd-87c960b6f240" Version="V1">
+                                  <uix:NClick.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries" ContentHash="UZmEhaVDC0-e_EUBXWxQHw" DesignTimeRectangle="734, 611, 99, 18" ElementType="Button" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;form&amp;gt;center&amp;gt;span&amp;gt;center&amp;gt;table' parentname='localizarSeriesForm' tag='TABLE' /&gt;&lt;webctrl aaname='Consultar séries' tableRow='1' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl parentname='localizarSeriesForm' tag='TABLE' /&gt;&lt;webctrl aaname='Consultar séries' type='button' tag='INPUT' class='botao' check:text='Consultar séries' /&gt;" Guid="eaa224a5-b39d-42e3-82ca-592eac9f612c" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAGcAAAAWCAYAAADdP4KdAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEeSURBVGhD7ZFRCoQwDER7Fc+j5/HG+7EfewaXgJEwTLXd2pqFBB6mk6kRJ21RbivCcVxHOOu6Bg5YlmVPJMJxhQQzTdOeCAnn9f4EDyHBRDhOiXAc89fhpJSo3pORO28JRz5YYfNeeNt39/c0h4MfNPKH2V0j946iKZySHyIe9KnG7rPZVa9+xc7tWTX7RPQOu8c09rRz1KzOZpau4dh5bW9puSugL+ct0c/eVdtf4SocPTOtpreaYjXrQdBvNZwxn+0t6EON0RSOwBb/2lta31Pqy1FyB/XaPVee5nAEWaLkZqjleubPzdDH5kzTHmH+sxn62JndQS3HLeEEfYhwHBPhOOY0nHmeD0PwHFpHOBGMH7SOcKL8VYTjtrbtC0Hfnv0ss9UiAAAAAElFTkSuQmCC" InformativeScreenshot="efafb78250aedd71abe91d44bc4acb77.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/TffsWnDJ10OOFqREJxdlsQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" SearchSteps="FuzzySelector, Image" />
+                                  </uix:NClick.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </uix:NClick>
+                              </Sequence>
+                            </ActivityAction>
+                          </uix:NApplicationCard.Body>
+                          <uix:NApplicationCard.TargetApp>
+                            <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" ContentHash="YLLuv-xZR02n5J3CQqUsow" IconBase64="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" InformativeScreenshot="048656045200ef805cced28142ac409d.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/QcpnuRjq7kaTldNoNIBECw" Selector="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" Title="SGS - Sistema Gerenciador de Séries Temporais" Url="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries" />
+                          </uix:NApplicationCard.TargetApp>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NApplicationCard>
+                        <uix:NApplicationCard AttachMode="SingleWindow" DisplayName="SGS - terceira pagina" sap:VirtualizedContainerService.HintSize="562,1647" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="9ddde015-ccff-4f2e-842b-6b3fbfa9149f" Version="V1">
+                          <uix:NApplicationCard.Body>
+                            <ActivityAction x:TypeArguments="x:Object">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="528,1398" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Assign sap:VirtualizedContainerService.HintSize="494,114" sap2010:WorkflowViewState.IdRef="Assign_41">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[dataPosterior]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[dataPosterior.Replace("/","")]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into data a extrair" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="494,250" sap2010:WorkflowViewState.IdRef="NTypeInto_3" ScopeIdentifier="9ddde015-ccff-4f2e-842b-6b3fbfa9149f" Text="[dataPosterior]" Version="V1">
+                                  <uix:NTypeInto.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://www3.bcb.gov.br/sgspub/consultarvalores/telaCvsSelecionarSeries.paint" ContentHash="ssavtmOE9EORCCAmGnUSzg" DesignTimeRectangle="434, 440, 94, 19" ElementType="InputBox" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;center&amp;gt;form&amp;gt;table' idx='2' parentname='consultarValoresSeriesForm' tag='TABLE' /&gt;&lt;webctrl tableRow='3' tag='INPUT' /&gt;" FuzzyAccuracy="0.57" FuzzySelectorArgument="&lt;webctrl parentname='consultarValoresSeriesForm' tag='TABLE' /&gt;&lt;webctrl type='text' tag='INPUT' class='' aaname='' /&gt;" Guid="dd8d48c2-8792-40bd-a5ce-9b397a7e5478" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAGIAAAAXCAYAAADwSpp8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFlSURBVGhD7ZlRboQwDEQ5AgfglpyTy1TVfmylTTtVjUzqGLtyEqnykywWj2PAw/6QpXzx9v7ImBynEc/nR3m9cJaMALPGzC9GIAH2fS/btpV1XTM6BmaMWQMy49sIuANBWpTRLzBzzP40AtA/4TiOn0zSC8wYs8bMwcUIcolYllNKOsDnnUZMZLgRkYb+p5fDbQSOFDWaRnBNq9c0gmta/V810MpH4zKivil+rmmEtX5UrzuNYgRhRtRIGs9F9qoZdZ1IuhhheSBLL+QsvTh3fVtrvflowo2wPpClF2GtlfKWta1+QNMiCTWiddNS3roWcM1zDXB3ndY64k6PIswI7YYlzdNL04CUI7y9aiw1EbiMoCMFh+e5TkeJupYjaVId4LUUHEu+1jWtB24jvEQ+QO9hzKS7EYmNphH59XUcza+vuR8xJ37tR+QO3djAjDFrcNmhww8k4E4yBsyaTLgYkTEzHuUTA3Nmtbe1bXgAAAAASUVORK5CYII=" InformativeScreenshot="1a2a87ba737c10e4c41bea1773a6ca17.png" IsResponsive="True" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/DwvFcfnVGkuig1JqQBo0Xg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" SearchSteps="FuzzySelector">
+                                      <uix:TargetAnchorable.Anchors>
+                                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                          <uix:Target DesignTimeRectangle="378, 441, 53, 16" ElementType="Text" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;center&amp;gt;form&amp;gt;table' idx='2' parentname='consultarValoresSeriesForm' tag='TABLE' /&gt;&lt;webctrl tableRow='3' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl parentname='consultarValoresSeriesForm' tag='TABLE' /&gt;&lt;webctrl type='' tag='LABEL' class='' aaname='Período ' check:innerText='Período' /&gt;" Guid="5cf816bf-551d-4e57-9891-c1ff9239b9f2" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAADkAAAAUCAYAAAA3KpVtAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACtSURBVFhH7Y/BCoAwDEP3/58r4rXSgxCyTK1zCmXCOzSvVVOWdbPM+DNLZmCWzMJnJUspMr9Dz61TlfQXMuif0PuO3ntZEudW9iW/lPQZYYc7mOEOgk553jlzinDJO553ovfoOLvyiiEl0XE22itkSebKO+hxn7PRXiFL4sw88ZiN9opXSkZ+Iup9jtwrwiWd48MH7HBWGd629tHxDnp2iqpkRmbJLMySWTAz2wE0XteS0qqBFQAAAABJRU5ErkJggg==" SearchSteps="FuzzySelector, Image" />
+                                        </scg:List>
+                                      </uix:TargetAnchorable.Anchors>
+                                    </uix:TargetAnchorable>
+                                  </uix:NTypeInto.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </uix:NTypeInto>
+                                <Assign sap:VirtualizedContainerService.HintSize="494,114" sap2010:WorkflowViewState.IdRef="Assign_40">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[dataExtracao]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[dataExtracao.Replace("/","")]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into data a extrair" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="494,250" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="9ddde015-ccff-4f2e-842b-6b3fbfa9149f" Text="[dataExtracao]" Version="V1">
+                                  <uix:NTypeInto.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://www3.bcb.gov.br/sgspub/consultarvalores/telaCvsSelecionarSeries.paint" ContentHash="eXXXBXktg0Gk5frVyhL8VA" DesignTimeRectangle="573, 440, 94, 19" ElementType="InputBox" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;center&amp;gt;form&amp;gt;table' idx='2' parentname='consultarValoresSeriesForm' tag='TABLE' /&gt;&lt;webctrl id='dataFim' tableRow='3' tag='INPUT' /&gt;" FuzzyAccuracy="0.56" FuzzySelectorArgument="&lt;webctrl parentname='consultarValoresSeriesForm' tag='TABLE' /&gt;&lt;webctrl id='dataFim' type='text' tag='INPUT' class='' aaname='' /&gt;" Guid="656346cd-4e87-4a2a-983c-87d782a42dc8" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAGIAAAAXCAYAAADwSpp8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAESSURBVGhD7ZHbCgMxCETz1fvhpexri1DLbDCutprkwQNDt44xl2mP5/kqrVcFsYkuQRzHUZoofPtvEGQUc8EwKoiFVBCbUEFswtQgWmufr/+JnLUDriDo8qwezWPQ0/o1j0FP68/wMjAH0R8I/2seY+2fNetXL4uQIHokD2uRs3oi92E0L4rwIKT63drRGsss5G7uaK1nZhahQVgvapnFWHulumXtaB6hedGEBTE6tFS3riXQ8+xB3O0zWkdoXgYhQXgv5JmleYRUY7yzGM3LwhwEQQdkIVhHn38l+l5E8qQ+AntZiKXe+5qXhSsIL5EXmPEYK0kNorBTQWxCBbEJYhAcRmme8O0vQZTWqYLYQufrDeg1voP+eb1EAAAAAElFTkSuQmCC" InformativeScreenshot="c85c51274ac73293b154cfca8f09e94d.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/CXPaScG5HEm1mQfYzN1pCw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" SearchSteps="FuzzySelector" />
+                                  </uix:NTypeInto.Target>
+                                </uix:NTypeInto>
+                                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Visualizar valores'" sap:VirtualizedContainerService.HintSize="494,189" sap2010:WorkflowViewState.IdRef="NClick_9" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="9ddde015-ccff-4f2e-842b-6b3fbfa9149f" Version="V1">
+                                  <uix:NClick.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://www3.bcb.gov.br/sgspub/consultarvalores/telaCvsSelecionarSeries.paint" ContentHash="qLLH7xVqXU2-Z3C8jCk4mA" DesignTimeRectangle="692, 512, 117, 19" ElementType="Button" FullSelectorArgument="&lt;webctrl aaname='Visualizar valores' tag='INPUT' type='button' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Visualizar valores' tag='INPUT' type='button' class='botao' check:text='Visualizar valores' /&gt;" Guid="d42c829d-12fb-4593-b6ae-827abe528793" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAHkAAAAXCAYAAAAvBOBjAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFbSURBVGhD7ZFRjoMwEEO5CueB83DjfvSjZ2AVqYMsazykm4JomEhPSmxPAvKw5up+Zck3WFvJy7IkHTHP87vZLLlLSsHjOL6bdUp+PF/Jj1MKzpI7J0u+AYeWPAyDq38DvPvId1q5wrc1lez9wFk/deVikSy5gSy5nkNLZr+cjSjDZ54xXe0R09ljHX30DDWDZ2/+0xx7dkatxkOaSi7gA/xY5Cld5Qrqvtq7EZ6PsgX2P7nb23te5POZvYhTS/Y+LJqxM+LlcL+nIahjTmE5L293Gqh7+z3PNIY9zCtOKxm12plaL8opLZpXWC66i89qv+cpjSmZvVxzyQX1kHocdc78x4tmlF4z4+Fla++uzSnNy0S6cVrJllE55Ssv2iOmRx7nIlQW78UM572M6XhGXeU93eMrJSfXJku+AVnyDQhLnqZpCyS/j62t5Cy4P2xtJefqd2XJ3a91/QOYmBnoOLt6fgAAAABJRU5ErkJggg==" InformativeScreenshot="16df2576a624315b5e6112909d38f198.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/MoqgHzUfCUGDV2WD-Wd_OQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" SearchSteps="FuzzySelector, Image">
+                                      <uix:TargetAnchorable.Anchors>
+                                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                          <uix:Target DesignTimeRectangle="573, 512, 114, 19" ElementType="Button" FullSelectorArgument="&lt;webctrl aaname='Visualizar gráfico' tag='INPUT' type='button' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Visualizar gráfico' tag='INPUT' type='button' class='botao' check:text='Visualizar gráfico' /&gt;" Guid="f2f4b5c1-a2ef-453b-ba2d-4cd11bb4903d" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAHYAAAAXCAYAAADeD7vuAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFbSURBVGhD7ZNRjoRACES9iufR83jj/diPOYMTEjGEFEiv2kYWkpfYRdFNpjLDWpWyKtiktQe7LEvxcuZ53tKsYNNAoY7juKUJgv35/RQvhEKtYBNSwSbl1mCHYYD6Fci773znKvSOdGbtjv1PBYsWumNJRK93rkDv2mP3CvYBXh+s7tOZ8Tz6rGdYt74lrOue1mVf9iTc1z7+RrqnsS772hPREaeCJeQjaBGrZ+mWj7Dui94t0fOel9D9M/NHd6GeN4PoGixaxpvhswT55PeRJpG69CG0JzJPukTq2mf1LN3yMd2ClVp0JtrzfJbmzSNa51v8R3ch3fIxp4Ml6BH0UGRJ7flLz5ux9MiMpHW+xR/peTOIbsGyx/JZfavnfUtY93raZ9E6H/Wjs57xdMQlwf5HIj/uk1SwDbT8Y56mgk2KG+w0TbuheCdce7AVag649mCrclUFm7LW9QsTlRioQywldwAAAABJRU5ErkJggg==" SearchSteps="FuzzySelector, Image" />
+                                        </scg:List>
+                                      </uix:TargetAnchorable.Anchors>
+                                    </uix:TargetAnchorable>
+                                  </uix:NClick.Target>
+                                </uix:NClick>
+                                <uix:NCheckState DisplayName="Check App State 'Valor(es) não'" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="494,419" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="9ddde015-ccff-4f2e-842b-6b3fbfa9149f" Version="V1">
+                                  <uix:NCheckState.IfExists>
+                                    <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="Sequence_43">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <Throw Exception="[new BusinessRuleException(&quot;Nao encontrado valor&quot;)]" sap:VirtualizedContainerService.HintSize="416,115" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                                    </Sequence>
+                                  </uix:NCheckState.IfExists>
+                                  <uix:NCheckState.IfNotExists>
+                                    <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Sequence_44">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </Sequence>
+                                  </uix:NCheckState.IfNotExists>
+                                  <uix:NCheckState.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores" DesignTimeRectangle="8, 198, 1366, 16" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname=' Valor(es) não encontrado(s) ' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname=' Valor(es) não encontrado(s) ' tag='DIV' type='' class='msgErro' check:innerText='Valor(es) não encontrado(s)' /&gt;" Guid="122452bb-5318-4783-a9ec-011c483bac94" ImageBase64="iVBORw0KGgoAAAANSUhEUgAABVoAAAAUCAYAAAB8rYZcAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAL1SURBVHhe7djRbt0gDADQ/v9Pb0XDimdBArm51dqdI6ER2zh3zYvFR/gFAAAAAMCWfr166HEAAAAAABb169VDjwMAAAAAsKhfrx56HAAAAACARf169dDjAAAAAAAs6terhx4HAOArPDl+PdXrHSNh6xl939H/f3L377d6zvcBALilX68eehwAgBWz8emrL7WeHuOe7Be92r9P/85/1Tv/n3d67575X74TAMCD+vXqoccBAFgxG59Wx6onxq93jXBGw/ve+bfb7X33t/j+AABb+vXqoccBAFgxG59yvO3zykbPV7U1V+tC1NX6sJK/EjVXfV7Jj5ydiedZvsm53Xw8n+VHudiP4nlVNV9rznLNKNbcPQcAwFC/Xj30OAAAq+oIdTVS5fxsH2q+1ozONCu9VlzVtXytWTkTRrU750PtWWtqvtrN15qr52Z0biTXzPqEO/lmFq9W6wAA+Bydih4HAGBVHaGuRqqcn+3DTj6702vkqu7qPSNXv+PVd97JZ6/2b1ZqZnbedSffzOLVah0AAJ+jU9HjAADsiDFqNE61WF1htg87+azFRyubxbOzXDPK11i8I6+Q92EUy3KfvELeh6t8dud8ja3UhBavK+R9eDUfWi7WzFkOAIC/9OvVQ48DALAjxqg6To3Gqxyb7cNOPpvFZ+72ufpNr+ZH7uSv3pndOV9jKzXNVewd+ZFZ3ep5AAA+R6eixwEA2DUapa5is33YyWc7tc1On+zqPa/mR17t+e58s1LTXMVGfc/yzVV+ZFa3eh4AgM/RqehxAAB2nV1W1RXyvpnVNfU5nMXzys5yYRbPRjU1Fu/IKzvLzZydGfUY1eRVneVn9VU9O6ppoi6vrMbP8jXXzGJnZ5pZHACAoX69euhxAAC+i3eNcEbDn+Hud/T9AQC29OvVQ48DAPCdPD3GGQt/lt3v6fsDAGzr16uHHgcA4Lt5apQzEv5Mq9/V9wcAuKVfrx56HAAAAACARf169dDjAAAAAAAs+nO7+vHxG8JFHQ9FfBJ+AAAAAElFTkSuQmCC" InformativeScreenshot="1faefa3e00629c7ff80fdb1d26e2927e.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" SearchSteps="FuzzySelector" Visibility="Interactive" />
+                                  </uix:NCheckState.Target>
+                                </uix:NCheckState>
+                              </Sequence>
+                            </ActivityAction>
+                          </uix:NApplicationCard.Body>
+                          <uix:NApplicationCard.TargetApp>
+                            <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" ContentHash="HRBhQMzJe0icZ52xibm24A" IconBase64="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" InformativeScreenshot="8b23a617fd8bf71677d216290f969d22.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/7uZuRN12GEGLlNDsRA7YrA" Selector="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais'/&gt;" Title="SGS - Sistema Gerenciador de Séries Temporais" Url="https://www3.bcb.gov.br/sgspub/consultarvalores/telaCvsSelecionarSeries.paint" />
+                          </uix:NApplicationCard.TargetApp>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NApplicationCard>
+                        <ui:GetLastDownloadedFile FileResource="{x:Null}" IgnoreFiles="{x:Null}" DisplayName="Wait for Download" DownloadFolder="[downloadBrowser]" File="[arquivoBaixado]" sap:VirtualizedContainerService.HintSize="562,865" sap2010:WorkflowViewState.IdRef="GetLastDownloadedFile_2" Timeout="30">
+                          <ui:GetLastDownloadedFile.Body>
+                            <ActivityAction>
+                              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="484,584" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                                <Sequence.Variables>
+                                  <Variable x:TypeArguments="x:String" Name="dataFundoInvestimento" />
+                                </Sequence.Variables>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NApplicationCard AttachMode="SingleWindow" DisplayName="SGS - quarta pagina" sap:VirtualizedContainerService.HintSize="450,524" sap2010:WorkflowViewState.IdRef="NApplicationCard_4" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="47141508-cb92-4d51-8bd4-720b1d4208bc" Version="V1">
+                                  <uix:NApplicationCard.Body>
+                                    <ActivityAction x:TypeArguments="x:Object">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="416,244" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Arquivo CSV'" sap:VirtualizedContainerService.HintSize="382,182" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="47141508-cb92-4d51-8bd4-720b1d4208bc" Version="V1">
+                                          <uix:NClick.Target>
+                                            <uix:TargetAnchorable BrowserURL="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores" ContentHash="0v_0Kl182UiyYOVOcvwoyQ" DesignTimeRectangle="1190, 224, 98, 16" ElementType="Text" FullSelectorArgument="&lt;webctrl id='seriesSelecionadas' tag='TABLE' /&gt;&lt;webctrl tableRow='1' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl id='seriesSelecionadas' tag='TABLE' /&gt;&lt;webctrl type='' tag='A' class='' aaname=' Arquivo CSV' check:innerText='Arquivo CSV' /&gt;" Guid="5f231142-6d44-4d93-8ae6-5928215f9844" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAGYAAAAUCAYAAAB/NUioAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFOSURBVGhD7ZOBbcMwDAQ9VbfIlB2q4zggoDc+b4qk0LpQHB1ASOK/RUZEtn0xJWswk7IGMylrMJOyBjMptxnM9vXTdvfg0sHc7bEM+00ciurq0TM4+dp6Cb0m3hXv93Cu8ugVj3HZYFDIa4Q11nHmALwHPT3zGnbmyLjao/ljMNvjuxwVUMhrxHKnRjo+MKL/9i6PTDcqHkN9bj9tPR6cVw3Ae4+ssNtIkhvVqxrwckymA/NpKJpzPW09HptXDcB7j6xwpVmDc6N6VQNejsn0iKhe7153ML0AvPewYhqMno0sN6pXNeDlmEyPiOr17j0NpkLk7RaifNQosHP0TaYb6gHVnJJ917tjNG+4g7G9F4D3SqWJyIPAmYl09RrsVaBFHo/sO9U9Dwi1th6PHT56wfOXRI3fnTWYSVmDmZSXwSB6/PdgPpmp/zGfy74/AahL+L3Am2N7AAAAAElFTkSuQmCC" InformativeScreenshot="3f3af717acc33cf0a15518c7673a1c66.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/f_ayzFGY_0q-aFJ5hoTo9A" ScopeSelectorArgument="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" SearchSteps="FuzzySelector, Image" />
+                                          </uix:NClick.Target>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </uix:NClick>
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </uix:NApplicationCard.Body>
+                                  <uix:NApplicationCard.TargetApp>
+                                    <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" ContentHash="13IGTI1kh0-eBBchlXwlvQ" IconBase64="iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAArxSURBVGhD7ZgHVBTXGsexHmMsFMEWu8YaO3WX7lIWEFEIlliwJEZfYiWi0SexZkWNHASV0JFoFEGjT4m9YG+JstIWlIiARlFYJIkSv/fd2bm7s8PdVaN575x33nfO78yw7O78/vd+986Ayf/rf6EaYNlamjsuHtJvXbR0WHq6uyT7lJ+7Shnoo74ZJK8+5eumSh/hcGazZOjuLwb2UQy3MJWSz/Af/++VawcreYTt4KTLY7zuF43xhKIAmY5RI6DI353HDVQjXXXga5dGulcorAckOlmZe/Ff958rmzbm0gxPx/NFQd7AiRNGe+gHoCG0Qdx0Qfx4fF24Y7qL7dnh5q0l/Nf/fdW15bu9EtzsDxQHyaE40IvDqLx2BhizQANwOHM/x0qG7OvS/J0e/OXebrl2tPL5OUj+uDjQG8UJvDwN8DohhDNAA/g4gUruBNflLpVvva0+7t8rVDXWr04nLwhAxFmzoNc+BmZAGwID0BBIga9L3dSeXebxl3+zWmU7eFtxsA8UY79z8PIvbSEagjUDNIB2BvRngRI+qO9mXuOv1bTe3ULziSCVFwXQayGWvDaAZgHXmwUj8ipvRyiUO0JIz05zeZ3XK0crC9/rAbK6XJQpHEOEqTwjxCvNgIFdSBhAGAIDEAp8nOuklmYevNarlUWLZl2PyF2eXMMvzvF3hXwUVJEQghnQG31DM6CV1wRgyyNUngbg5Qu9pRzXvaSVnZs3687rvbzcZnmfzPKSwkUfZ/gZL3oLZQpGy7SjXm/0xQFo+2hDMEafC8EvXuEMsEJ4SWCbzcBMXs94NevTTtoz7RMIneUHJ+USuIJfdhMvnDvKHVRElI68UJ4RogDFb410AyWHKyhRWAuOuhIHh5CDwlpQWAsOYA6K53g6aI7IMNPWUl7TcHVZGXi+e9oMsI+ZDNvxS87KcQr9XCAHJfLIiApDiMTzxmCrfbUEftm3B+4rc+BhednzyocVdY/uKuHe1T1QtG8B5EbbQUHMcFBtsYbibcPhTqw1lMTZQGmiNZQm2UBZqjWUp1jDr2nW8HDHcKjcZQPqPbagzrCF0xsGX+I12dV8YGdvIk8JCRsD+2QSuODjCDdw1MiIFvjzIQTiKqQwPAx+zVVCVVWVUR6W3oKSrPlwJ9UO7n5nB6U77KDse3uOij328CjTAaoOOEBtlgR+PyyFP45I4dlRPB6TwLNjUvCyM/fmdetX+5nuSUS823YN/ROnQWSACxz0lHKtlIMzkY+tQYRpgEI8lqTGawVvlVRDzI/V8Gm8GoIiayBwUw3MxPPorGq4dada+76Ka7FwL10C5ZkSqPyXFJ4edoQ/TjjDn2d4spGzyDnkPHIBuegMcUv7xPG6+kUeb7tumVhB5Sn+q4Jhzwg7OIo9eB1nQokhCnA90NH/JTWBE6p8UgVRWWrw31ADfuv18Y2oAR+EHCMPquHRY02IJ8p4lHRFSVd4cd4NXlzA4wU8XnQDuOQOcBm5gudX8UjA8/LDzuXMR/FmvdtJum6fDkJoiGVTPeAAhjjpKcFWcoJcbKXCgBFQvGKJVj5shxpGojyBFYCGkK+rgdA0XYjaG4vhxWUZvLgiQ0nkGmWE4IjQEFfdwO6DVna8tq7Mg23XdkmdBgRxCKfIibDbzQYOy+wgGxc22T3IDe5hXi4nEXVIXU+aQsWFkBCbcCa4Wbh/C+queKOkBy8sRhiAzIYbrJzdfSWvrSvLf7jupAFYzJw3En7AWTjuYQ8XMYSKH33S86RtXjbyQnmCD6Lk10StcilKkgDiEPXlCWmrB6Tx2rpqv9T3NEucMig2BOLl9vCjzB7O4N5cciCTuzhZsIbEDclTog7xi/r2XhRlzYB+61BOfDv0BK+tqw4RQYWdU6cCQSxPXw9eHggH3K3hlMxBu2WS3UYcgCIMIBT3VmiY8a2mjaqwjf68YmD0uRA6eUJ+pn0+r62rTnGT1GJhCn29W/JUWDfeFY6422Lv3ucuTrZJQ9JUXBiAiNPzgI01mgCVFfD8kkheO/JCNAHU2U5qXltXnWMnVovFWcgixsF+V2t4LAggbBmKeNSF0BmQbSiFtWeOgTQlBgZFzwUTxZcc5Nw59jP4JnMCFGfjAheMPqH6tGM1r62rthGjCzqlhIAxaIj5M73hQZ6mhchNSixubOTJ0VlRCh0VO7XCL2Nyygy9IPmZdvVbyPJL+SmWtJD3eIbFTIS8/RlcAHKHpdJCqLiYIYqr0FixgilqjNYbFkHGoTEYwBWObx1cfxGbzXLeSQUNIQyyMXk1F4A8HghHXiwv7PkBinNMudchYf+HkLqqX/1ttFXQ0DViYUrH5CkcwtfeTwyBO3m5v5EQ5PHA2KiTEB+8TP7rJfrnwp9FjF3guIvX1lWTXlYOVPRV6JA8GUKObuJmgTwWkMcDljjBCXveYNvwoo3WLYWGPOS8geB3YhqtXFhtYta6K6+uKfKA1DYyuIKIiTEUgLDpmuaGRkKQxwNyhxUH6KDYwRTRCpJj+Dww+WoBmKxAluOOtHax/nvEfOiXxKvrynSaJF4oLqY9j/C8Y3IIhtjLhSCQx4Oog9XcTWoU7vNkq2QKUFC0EUqGncyC03dvw9nSElh/8TS03LAcTFYv0rzHUAjxLDTt395TKEcRBxDTLmkShBzZBDfLirRBKGvOHGVfHOHaZGUoZOQroaTqMUz54XsYm7EdzmGIGw/KoTlpJToTLKQ29f/l0maJV7ZQjCD+WUzbpIkcnVOmwvSjkfCd8jjcuKeCskcPwC45hnlxTn7VF9AxRgGk+sdFgknYp9hG87l1UPvsGQRkpHGt1VD0WS2ffHSS19ZV016WknaJbFFDQWgAihV3nISzNgUarefbgMWaMGyVcKh9/gzb5gzOxkLNWsBjh+ivodU3uPCNzcCcadd5bf0y+8xlr1iSJUohwiwsEz9iX5hH00ILwW93MjyqfQq3n1TC1qsXQJKyRbOQMSD3XkNrgMCqRpYte1htDq5kybIQS9Oj0QBUihxR1gxHe1bWXjikyoNndXWwBYM0wEXcwJg8wVCRBW2VML7OkKgQKis8J7RJnAANI4y0ELYHaZOO0QrNaJMt9J+fg3VSNLcufNNTNGtCsZT9+TnTf+J12dVc1neeWFaIUFYoLTxvvBGlGBfnFib2+yhcqL8/fw5N1i3TtA0Kmyz7HCp/q4UFxw9hoDncjY31HcxFLK6WE6w3WyWyhYmgWJhgkaCjedRM9sURskWSrfJS2V346X4ZTNu/C4JxGz2AbXT/aQ28F7WWuxdwa4UFaxtlVbMRvee2iRtXZ0icylJ5YRDTrRPZF6e9vWYRNMUWCTuRBcdLiiD77h3Yeu0idMXt1WRVqNFHino3MmPVuH87D4vIoEoqJ0QcwDxhvI6tweARN5stIFrIXPvQRwky8qR1DMmzHiVeVg0tW3RvPdtpr0X8eL2RprI0CMUsfhy4JQRB0Vl/aGXofsALvs7DnEn4gievNfriatzDwt40TJZtEc8YccQsYRyHaWwwFJ0bxf0VlXEokC1DEcsakif0f38Ur/Jm1aRfe88Wk+ziLdb7l5vjrAgDmMaPhdnpwfDimuyF5k9BV+6PEabQ6zBs4BT+8m+vyKM4mZV3Agaufvdjhx2tQ91PmYbLC67slZU/PCZV5+yyKTiyZdCp5BV9dwTPd9yNz/NqppwxSNu8rZF/4yL9SxYhS5QFee+b9PzfVkSK7OXkhkTuqlSYnJPXyO+MipuY/BvdNKUBqNKj4gAAAABJRU5ErkJggg==" InformativeScreenshot="d8652ef7e26c263d6de8b9f2349d6fcc.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/LK7XPdokV0awynO_uQp1mw" Selector="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" Title="SGS - Sistema Gerenciador de Séries Temporais" Url="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores" />
+                                  </uix:NApplicationCard.TargetApp>
+                                </uix:NApplicationCard>
+                              </Sequence>
+                            </ActivityAction>
+                          </ui:GetLastDownloadedFile.Body>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:GetLastDownloadedFile>
+                      </Sequence>
+                    </Sequence>
+                  </Sequence>
+                </ActivityAction>
+              </uix:NApplicationCard.Body>
+              <uix:NApplicationCard.TargetApp>
+                <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" ContentHash="3OfWfUokEECFNXfTFdP7zQ" IconBase64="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" InformativeScreenshot="a0cd053144a13bd872aaa40a630aa83e.png" Reference="Bv_A5Ya23E2Tr8jUxhCB5A/ETRuOo6MukW8EViPcluEBg" Selector="&lt;html app='chrome.exe' title='SGS - Sistema Gerenciador de Séries Temporais' /&gt;" Title="SGS - Sistema Gerenciador de Séries Temporais" Url="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries" />
+              </uix:NApplicationCard.TargetApp>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NApplicationCard>
+          </Sequence>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="732,173" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Fatal" Message="[&quot;downloadBrowser= &quot;+downloadBrowser+&quot; arquivoBaixado= &quot;+arquivoBaixado.Name]" />
+          <Assign sap:VirtualizedContainerService.HintSize="732,114" sap2010:WorkflowViewState.IdRef="Assign_49">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[dataExecucao]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[Now.ToString("dd/MM/yyyy")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap:VirtualizedContainerService.HintSize="732,114" sap2010:WorkflowViewState.IdRef="Assign_47">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[caminhoSQL]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[(rootpath+"SQLAutomaticEntry\"+dataFormatada.ToString("dd/MM/yyyy")).Replace("/","-")+"_"+dataExecucao.Replace("/","-")+"_"+ in_TransactionItem.SpecificContent("Nome_do_Ativo").ToString+".csv"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap:VirtualizedContainerService.HintSize="732,114" sap2010:WorkflowViewState.IdRef="Assign_48">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[caminhoSQL]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[caminhoSQL.Replace("""","")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[caminhoSQL]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="732,191" sap2010:WorkflowViewState.IdRef="MoveFile_1" Overwrite="True" Path="[arquivoBaixado.FullName]" />
+          <ui:SetTransactionProgress FolderPath="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Set Transaction Progress" sap:VirtualizedContainerService.HintSize="732,173" sap2010:WorkflowViewState.IdRef="SetTransactionProgress_2" Progress="formatação pendente" TransactionItem="[in_TransactionItem]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:SetTransactionProgress>
+          <Assign sap:VirtualizedContainerService.HintSize="732,105" sap2010:WorkflowViewState.IdRef="Assign_22">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[StatusFormPend]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_10">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="800,57" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Atividades Ignoradas" sap:VirtualizedContainerService.HintSize="538,2227" sap2010:WorkflowViewState.IdRef="Sequence_45">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If Condition="[in_TransactionItem.Progress=&quot;formatação pendente&quot; or in_TransactionItem.RetryNo=0 or StatusFormPend]" DisplayName="Formatação Pendente" sap:VirtualizedContainerService.HintSize="504,1947" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="502,1729" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:BuildDataTable DataTable="[tabela_Extracao]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="468,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_2" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Column1&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;Column2&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column3&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column4&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column5&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column6&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column7&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column8&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column9&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column10&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
+                <Sequence DisplayName="Formatacao" sap:VirtualizedContainerService.HintSize="468,2478" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:String" Name="arquivoJson" />
+                    <Variable x:TypeArguments="x:String" Name="caminoJson" />
+                    <Variable x:TypeArguments="s:String[]" Name="arrayNewLIne" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ReadCsvFile PathResource="{x:Null}" DataTable="[tabela_Extracao]" Delimitator="Semicolon" DelimitatorForViewModel="Semicolon" DisplayName="Read CSV" FilePath="[caminhoExtracao]" sap:VirtualizedContainerService.HintSize="434,168" sap2010:WorkflowViewState.IdRef="ReadCsvFile_2" />
+                  <If Condition="[in_TransactionItem.SpecificContent(&quot;Nome_do_Ativo&quot;).ToString=&quot;IGP&quot;]" sap:VirtualizedContainerService.HintSize="434,888" sap2010:WorkflowViewState.IdRef="If_6">
+                    <If.Then>
+                      <Sequence DisplayName="Diarios" sap:VirtualizedContainerService.HintSize="416,375" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LookupDataTable LookupColumnName="{x:Null}" LookupDataColumn="{x:Null}" RowIndex="{x:Null}" TargetColumnName="{x:Null}" TargetDataColumn="{x:Null}" DataTable="[tabela_Extracao]" DisplayName="Lookup Data Table" sap:VirtualizedContainerService.HintSize="382,315" sap2010:WorkflowViewState.IdRef="LookupDataTable_1" LookupColumnIndex="[0]" LookupValue="[dataFormatada.ToString(&quot;dd/MM/yyyy&quot;)]" TargetColumnIndex="[1]">
+                          <ui:LookupDataTable.CellValue>
+                            <OutArgument x:TypeArguments="x:String">[valorStr]</OutArgument>
+                          </ui:LookupDataTable.CellValue>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:LookupDataTable>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Mensais" sap:VirtualizedContainerService.HintSize="416,375" sap2010:WorkflowViewState.IdRef="Sequence_39">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LookupDataTable LookupColumnName="{x:Null}" LookupDataColumn="{x:Null}" RowIndex="{x:Null}" TargetColumnName="{x:Null}" TargetDataColumn="{x:Null}" DataTable="[tabela_Extracao]" DisplayName="Lookup Data Table" sap:VirtualizedContainerService.HintSize="382,315" sap2010:WorkflowViewState.IdRef="LookupDataTable_2" LookupColumnIndex="[0]" LookupValue="[mesStr]" TargetColumnIndex="[1]">
+                          <ui:LookupDataTable.CellValue>
+                            <OutArgument x:TypeArguments="x:String">[valorStr]</OutArgument>
+                          </ui:LookupDataTable.CellValue>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:LookupDataTable>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <If Condition="[valorSTR=&quot;0&quot; or string.IsNullOrEmpty(valorSTR)]" sap:VirtualizedContainerService.HintSize="434,400" sap2010:WorkflowViewState.IdRef="If_5">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,173" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw Exception="[new BusinessRuleException(&quot;Valor do dia &quot;+dataFormatada.ToString(&quot;dd/MM/yyyy&quot;)+ &quot; está em branco.&quot;)]" sap:VirtualizedContainerService.HintSize="382,113" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_45">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Double">[valor]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Double">[convert.ToDouble(valorStr.replace(",","."))]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_34">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[DT_JSON.Rows(0)(0)]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[in_TransactionItem.SpecificContent("Nome_do_Ativo").ToString]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_32">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[DT_JSON.Rows(0)(2)]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[valor]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_33">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[DT_JSON.Rows(0)(1)]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[dataFormatada.ToString("dd/MM/yyyy")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_13">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[arquivoJson]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[jsonConvert.SerializeObject( DT_JSON)]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="WriteLine_1" Text="[arquivoJson]" />
+                  <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_21">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[caminoJson]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[(rootpath+"\json\json_"+(dataFormatada.ToString("dd/MM/yyyy")).Replace("/","-")+"_"+dataExecucao.Replace("/","-")+"_"+in_TransactionItem.SpecificContent("Nome_do_Ativo").ToString+".json").Replace("""","")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:WriteTextFile File="{x:Null}" DisplayName="Write Text File" FileName="[caminoJson]" sap:VirtualizedContainerService.HintSize="434,156" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[arquivoJson]" />
+                </Sequence>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="502,89" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </ui:CommentOut.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:CommentOut>
+    <ui:SetTransactionProgress FolderPath="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Set Transaction Progress" sap:VirtualizedContainerService.HintSize="800,173" sap2010:WorkflowViewState.IdRef="SetTransactionProgress_3" Progress="formatação concluida" TransactionItem="[in_TransactionItem]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:SetTransactionProgress>
+    <Assign sap:VirtualizedContainerService.HintSize="800,114" sap2010:WorkflowViewState.IdRef="Assign_23">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[StatusFormConc]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[in_TransactionItem.Progress=&quot;formatação concluida&quot; or in_TransactionItem.RetryNo=0 or StatusFormConc]" DisplayName="If -Atualizar status data service" sap:VirtualizedContainerService.HintSize="800,735" sap2010:WorkflowViewState.IdRef="If_3">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="574,476" sap2010:WorkflowViewState.IdRef="Sequence_27">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Sequence DisplayName="Atualizar status data service" sap:VirtualizedContainerService.HintSize="540,416" sap2010:WorkflowViewState.IdRef="Sequence_5">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="b:FilaPai" sap2010:Annotation.AnnotationText="Type 'b:TesteTopazio' ('clr-namespace:Bovespa;assembly=DataService.Bovespa') could not be resolved and was automatically replaced with 'UnknownType'" Name="dataService_Pai" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[in_TransactionItem.SpecificContent(&quot;Nome_do_Ativo&quot;).ToString]" sap:VirtualizedContainerService.HintSize="506,333" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+              <Switch.Default>
+                <Sequence DisplayName="Padrão" sap:VirtualizedContainerService.HintSize="434,89" sap2010:WorkflowViewState.IdRef="Sequence_46">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </Switch.Default>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <x:Null x:Key="IPCA" />
+              <x:Null x:Key="IGPM" />
+              <x:Null x:Key="Dolar" />
+              <x:Null x:Key="CDI" />
+            </Switch>
+          </Sequence>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_14">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:SetTransactionStatus ContinueOnError="{x:Null}" FolderPath="{x:Null}" Reason="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Set Transaction Status" ErrorType="Business" sap:VirtualizedContainerService.HintSize="800,163" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_1" Status="Successful" TransactionItem="[in_TransactionItem]">
+      <ui:SetTransactionStatus.Analytics>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+      </ui:SetTransactionStatus.Analytics>
+      <ui:SetTransactionStatus.Output>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+      </ui:SetTransactionStatus.Output>
+    </ui:SetTransactionStatus>
+  </Sequence>
+</Activity>
